@@ -109,7 +109,11 @@ Notes for existing services:
   `Prosuna.ExtraEnv` and `SPRING_RABBITMQ_VIRTUAL_HOST`.
 - **Redis:** the Secret is optional and needs only `password`; `username` is for ACL users.
 - **Gotenberg:** Prosuna renders user-controlled HTML. An existing Gotenberg must restrict Chromium
-  like `templates/gotenberg.yaml` does (`CHROMIUM_DENY_PRIVATE_IPS`, `CHROMIUM_ALLOW_LIST`).
+  like `templates/gotenberg.yaml` does (`CHROMIUM_DENY_PRIVATE_IPS`, `CHROMIUM_ALLOW_LIST`). The AI
+  assistant converts uploaded Word and OpenDocument files, so it needs the full image with
+  LibreOffice, not a `-chromium` variant, and LibreOffice should be denied network access
+  (`LIBREOFFICE_DENY_PRIVATE_IPS`, `LIBREOFFICE_DENY_PUBLIC_IPS`). The full image is larger, and
+  conversions briefly need more memory; the chart allows Gotenberg up to 2 GiB.
 
 ### Existing Keycloak
 

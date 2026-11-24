@@ -35,13 +35,20 @@ spec:
           # public Prosuna URL (fonts and CSS via <base href>) and Gotenberg's temp files. This blocks
           # cluster-internal and cloud metadata addresses; data: URLs (logos, QR codes) still work.
           # Gotenberg also checks each HTTPS connection as https://<host>:443, hence the optional port.
+          # One entry per pattern: Gotenberg 9 reports a single combined pattern as matching every URL.
+          # LibreOffice converts Word and OpenDocument attachments of the AI assistant and needs no
+          # network at all.
           env:
             - name: CHROMIUM_DENY_PRIVATE_IPS
               value: "true"
             - name: CHROMIUM_DENY_PUBLIC_IPS
               value: "true"
             - name: CHROMIUM_ALLOW_LIST
-              value: {{ printf "^(https://%s(:443)?(/|$)|file:///tmp/)" (regexQuoteMeta .Values.Hostname) | quote }}
+              value: {{ printf "^https://%s(:443)?(/|$),^file:///tmp/" (regexQuoteMeta .Values.Hostname) | quote }}
+            - name: LIBREOFFICE_DENY_PRIVATE_IPS
+              value: "true"
+            - name: LIBREOFFICE_DENY_PUBLIC_IPS
+              value: "true"
           readinessProbe:
             httpGet:
               path: /health
