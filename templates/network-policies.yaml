@@ -21,9 +21,9 @@
 {{- end }}
 # Each policy lists the only pods allowed to connect to one of the chart's workloads, mirroring
 # the reference compose networks. Kubelet probes from the pod's own node are always allowed.
-# Ports that are not listed, such as Keycloak's management port 9000, are reachable by nobody
-# else. Egress is not restricted. The pods of the operators' database and broker clusters have
-# no policy, because their operators and replication need to reach them.
+# Ports that are not listed, such as the management ports of Keycloak (9000) and the API (9090),
+# are reachable by nobody else. Egress is not restricted. The pods of the operators' database and
+# broker clusters have no policy, because their operators and replication need to reach them.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
