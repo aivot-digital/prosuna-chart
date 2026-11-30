@@ -135,11 +135,14 @@ spec:
             # Actuator (health and Prometheus metrics), not exposed by the Service.
             - name: management
               containerPort: 9090
+          # The API needs more than one core only while starting; keep at least 2, below that the
+          # JVM switches from G1 to the serial garbage collector.
           resources:
             requests:
               cpu: 250m
               memory: 1Gi
             limits:
+              cpu: "2"
               memory: 2Gi
           startupProbe:
             httpGet:
@@ -161,9 +164,10 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
           env:
-            # Size the heap from the memory limit; the JVM default of 25% is too small.
+            # Size the heap from the memory limit; the JVM default of 25% is too small. Exit on OOM
+            # so Kubernetes restarts the API instead of leaving it broken.
             - name: JAVA_TOOL_OPTIONS
-              value: "-XX:MaxRAMPercentage=70"
+              value: "-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
             - name: PROSUNA_DB_USERNAME
               valueFrom:
                 secretKeyRef:

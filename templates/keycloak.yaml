@@ -67,13 +67,15 @@ spec:
               containerPort: 8080
             - name: management
               containerPort: 9000
-          # The Keycloak image sizes its heap at 70% of the memory limit.
+          # The Keycloak image sizes its heap at 70% of the memory limit; 2 GiB gives ~1.4 GiB, normal
+          # use is 0.75–1.15 GiB. Keycloak needs more than one core only while starting.
           resources:
             requests:
               cpu: 250m
               memory: 1Gi
             limits:
-              memory: 1536Mi
+              cpu: "2"
+              memory: 2Gi
           startupProbe:
             httpGet:
               path: /health/ready
