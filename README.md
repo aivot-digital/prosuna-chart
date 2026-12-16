@@ -158,6 +158,24 @@ prefixes: `/idp` goes to the chart's Keycloak, `/api` to the API and everything 
 - **`traefik`**: IngressRoutes that mirror the Caddyfile, including retries while the API starts
   and the `/security.txt` redirect. A standard Ingress lets cert-manager issue the certificate
   with `Ingress.ClusterIssuer`.
+    - Raise `readTimeout` of the `websecure` entrypoint in your Traefik installation. It limits the
+      time for receiving a whole request and defaults to 60 seconds, so longer uploads fail. Prosuna
+      allows 100 MB per file and 500 MB per submission by default. The option belongs to Traefik's
+      static configuration, which this chart cannot change. With the Traefik Helm chart, set these
+      values:
+
+      ```yaml
+      ports:
+        websecure:
+          transport:
+            respondingTimeouts:
+              readTimeout: 900s
+      ```
+
+      900 seconds are enough for 500 MB at about 5 Mbit/s. Do not set 0 (unlimited): the limit also
+      protects against clients that keep connections open on purpose.
+    - k3s installs Traefik itself. There, put the values into `spec.valuesContent` of a
+      `HelmChartConfig` named `traefik` in the namespace `kube-system`.
 - **`kyma`**: one APIRule on `Ingress.Gateway`.
     - `kyma-system/kyma-gateway` serves hostnames under the cluster domain. For a custom domain, set
       up a gateway with its own certificate and DNS entry as described in Kyma's custom domain

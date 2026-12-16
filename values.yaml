@@ -171,7 +171,9 @@ Gotenberg:
   Port: 3000
 
 Ingress:
-  # traefik: Traefik IngressRoutes with a cert-manager certificate.
+  # traefik: Traefik IngressRoutes with a cert-manager certificate. Uploads that take longer than
+  #          60 seconds need a higher readTimeout in your Traefik installation, see "Ingress" in
+  #          README.md.
   # kyma:    Kyma APIRule on an Istio gateway.
   # none:    route https://<Hostname> yourself: /idp to keycloak:8080 (unless Keycloak.Url is set),
   #          /api to prosuna-api:8080
