@@ -125,7 +125,7 @@
     "Prosuna": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["SupportUrl", "ReportMail", "BootstrapAdminMail", "SentryDsnServer", "SentryDsnWebApp", "Storage", "ExtraEnv"],
+      "required": ["SupportUrl", "ReportMail", "BootstrapAdminMail", "SentryDsnServer", "SentryDsnWebApp", "Storage", "ExtraEnv", "Plugins"],
       "properties": {
         "SupportUrl": { "type": "string" },
         "ReportMail": { "type": "string", "minLength": 1 },
@@ -133,7 +133,18 @@
         "SentryDsnServer": { "type": "string" },
         "SentryDsnWebApp": { "type": "string" },
         "Storage": { "$ref": "#/definitions/quantity" },
-        "ExtraEnv": { "$ref": "#/definitions/env" }
+        "ExtraEnv": { "$ref": "#/definitions/env" },
+        "Plugins": {
+          "description": "Pod volumes. The name is also the folder in /app/plugins; data is the chart's own volume.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", "maxLength": 63, "not": { "const": "data" } }
+            }
+          }
+        }
       }
     },
     "Keycloak": {

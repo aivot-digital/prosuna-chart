@@ -150,6 +150,32 @@ helm upgrade <release> . --namespace <namespace> -f <the environment's values>
 kubectl -n <namespace> rollout restart deployment prosuna-api
 ```
 
+## Plugins
+
+Prosuna loads plugin JARs from `/app/plugins` when the API starts. Each entry of `Prosuna.Plugins`
+is a volume as in a pod spec, mounted read-only at `/app/plugins/<name>`:
+
+```yaml
+Prosuna:
+  Plugins:
+    - name: first-plugin
+      image:
+        reference: registry.example.org/first-plugin:1.0.0
+    - name: second-plugin
+      configMap:
+        name: second-plugin-1.0.0
+```
+
+- **Image:** needs Kubernetes 1.35 or newer. The image only has to contain the JAR
+  (`FROM scratch` and `COPY target/*.jar /`). Private registries use `ImagePullSecrets`.
+- **ConfigMap:** for JARs up to 1 MiB, without a registry. Create it in the release namespace with
+  `kubectl create configmap second-plugin-1.0.0 --from-file=second-plugin-1.0.0.jar`. Use a new name
+  for each version, because the API does not restart when the content of a ConfigMap changes.
+
+Plugins run with all permissions of the API, including its database and secrets, so mount only
+trusted ones. They must be built for the deployed Prosuna version; an incompatible plugin can keep
+the API from starting. `/api/plugins/` lists the loaded plugins.
+
 ## Ingress
 
 `Ingress.Type` selects how `https://<Hostname>` reaches the workloads. All routes keep their path

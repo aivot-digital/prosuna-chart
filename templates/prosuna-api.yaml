@@ -240,10 +240,18 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /app/data
+            {{- range .Values.Prosuna.Plugins }}
+            - name: {{ .name }}
+              mountPath: /app/plugins/{{ .name }}
+              readOnly: true
+            {{- end }}
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: prosuna-data
+        {{- with .Values.Prosuna.Plugins }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
 ---
 apiVersion: v1
 kind: Service
