@@ -166,8 +166,9 @@ Prosuna:
         name: second-plugin-1.0.0
 ```
 
-- **Image:** needs Kubernetes 1.35 or newer. The image only has to contain the JAR
-  (`FROM scratch` and `COPY target/*.jar /`). Private registries use `ImagePullSecrets`.
+- **Image:** needs Kubernetes 1.35 or newer and a container runtime with image volumes, such as
+  containerd 2.1 or newer. The image only has to contain the JAR (`FROM scratch` and
+  `COPY target/*.jar /`). Private registries use `ImagePullSecrets`.
 - **ConfigMap:** for JARs up to 1 MiB, without a registry. Create it in the release namespace with
   `kubectl create configmap second-plugin-1.0.0 --from-file=second-plugin-1.0.0.jar`. Use a new name
   for each version, because the API does not restart when the content of a ConfigMap changes.
