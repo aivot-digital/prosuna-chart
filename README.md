@@ -153,7 +153,8 @@ kubectl -n <namespace> rollout restart deployment prosuna-api
 ## Plugins
 
 Prosuna loads plugin JARs from `/app/plugins` when the API starts. Each entry of `Prosuna.Plugins`
-is a volume as in a pod spec, mounted read-only at `/app/plugins/<name>`:
+has a name and exactly one source, an image or a ConfigMap, and is mounted read-only at
+`/app/plugins/<name>`:
 
 ```yaml
 Prosuna:
