@@ -133,7 +133,36 @@
         "SentryDsnServer": { "type": "string" },
         "SentryDsnWebApp": { "type": "string" },
         "Storage": { "$ref": "#/definitions/quantity" },
-        "ExtraEnv": { "$ref": "#/definitions/env" }
+        "ExtraEnv": { "$ref": "#/definitions/env" },
+        "Plugins": {
+          "description": "Pod volumes. The name is also the folder in /app/plugins; data is the chart's own volume. Without a valid source, Kubernetes could mount an empty folder. Not required, because helm upgrade --reuse-values keeps the defaults of charts without plugins.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "oneOf": [{ "required": ["image"] }, { "required": ["configMap"] }],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", "maxLength": 63, "not": { "const": "data" } },
+              "image": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["reference"],
+                "properties": {
+                  "reference": { "$ref": "#/definitions/image" }
+                }
+              },
+              "configMap": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "Keycloak": {

@@ -70,6 +70,11 @@ Prosuna:
   # chart's settings of the same name, e.g. PROSUNA_SMTP_TLS, PROSUNA_DB_MAX_POOL_SIZE or
   # SPRING_RABBITMQ_VIRTUAL_HOST.
   ExtraEnv: []
+  # Volumes with plugin JARs, each mounted read-only at /app/plugins/<name>, either
+  # {name: first-plugin, image: {reference: registry.example.org/first-plugin:1.0.0}}
+  # (Kubernetes 1.35 or newer) or {name: first-plugin, configMap: {name: first-plugin-1.0.0}} (up to
+  # 1 MiB). Plugins run with all permissions of the API and must match the Prosuna version.
+  Plugins: []
 
 Keycloak:
   # Empty: the chart deploys Keycloak at https://<Hostname>/idp and sets up its realms. Otherwise the
